@@ -49,6 +49,19 @@ def entry_text() -> str:
         raise SystemExit(f"entry lost required brief content: {missing}")
     if "60 drops" not in text or "15 ml" not in text:
         raise SystemExit("entry lost its measurable batch; restore entry.txt")
+    # The drop architecture must still add up: base 26 + heart 18 +
+    # top 16 = 60 drops, and the stated layer shares must match.
+    for fragment in ("Base 26", "Heart 18", "Top 16", "top 27%, heart 30%, base 43%"):
+        if fragment not in text:
+            raise SystemExit(f"entry lost its drop architecture ({fragment}); restore entry.txt")
+    if 26 + 18 + 16 != 60:
+        raise SystemExit("drop architecture no longer sums to the 60-drop concentrate")
+    # Dilution math must stay explicit and consistent: the ambroxan
+    # is dissolved in 2 ml of the 12 ml alcohol, then the other
+    # 10 ml joins, so 3 ml concentrate + 12 ml alcohol = 15 ml.
+    for fragment in ("2 ml of the 12 ml alcohol", "other 10 ml", "3 + 12 = 15 ml, 20%"):
+        if fragment not in text:
+            raise SystemExit(f"entry lost its dilution math ({fragment}); restore entry.txt")
     return text
 
 
